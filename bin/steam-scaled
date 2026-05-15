@@ -1,0 +1,36 @@
+#!/bin/bash
+# steam-scaled — launcher that LD_PRELOADs steam-hidpi-shim into Steam
+# so the desktop UI scales on HiDPI displays.
+#
+# Configurable via env vars:
+#   STEAM_SCALE_FACTOR=N.N   override scale (default 1.6, range 0.1–10.0)
+#   STEAM_SCALE_DEBUG=1      verbose hook logs in webhelper-linux.txt
+#   STEAM_BIN=/path/to/steam override the auto-detected steam binary
+
+SHIM="${STEAM_HIDPI_SHIM_SO:-$HOME/.local/lib/libsteamscale.so}"
+
+if [ ! -f "$SHIM" ]; then
+    echo "steam-scaled: shim missing at $SHIM" >&2
+    echo "  Run install.sh from the steam-hidpi-shim repo, or set" >&2
+    echo "  STEAM_HIDPI_SHIM_SO to the .so location." >&2
+    exit 1
+fi
+
+STEAM="${STEAM_BIN:-}"
+if [ -z "$STEAM" ]; then
+    for candidate in /usr/games/steam /usr/bin/steam /usr/local/bin/steam "$HOME/.local/bin/steam"; do
+        if [ -x "$candidate" ]; then
+            STEAM="$candidate"
+            break
+        fi
+    done
+fi
+if [ -z "$STEAM" ]; then
+    echo "steam-scaled: cannot locate steam binary (tried /usr/games/steam," >&2
+    echo "  /usr/bin/steam, /usr/local/bin/steam, ~/.local/bin/steam)." >&2
+    echo "  Set STEAM_BIN to your steam binary path." >&2
+    exit 1
+fi
+
+export LD_PRELOAD="$SHIM${LD_PRELOAD:+:$LD_PRELOAD}"
+exec "$STEAM" "$@"
