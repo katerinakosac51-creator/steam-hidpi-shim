@@ -6,7 +6,7 @@
 // AFTER chaining to the real init (so Chromium's display observer
 // infrastructure exists by the time we trigger a scale change).
 //
-// Project: https://github.com/<your-org>/steam-hidpi-shim
+// Project: https://github.com/katerinakosac51-creator/steam-hidpi-shim
 // License: MIT
 //
 // Why this exists

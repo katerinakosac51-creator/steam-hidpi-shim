@@ -5,7 +5,7 @@ Tiny `LD_PRELOAD` shim that scales the **Steam desktop UI on HiDPI Linux** by ho
 Works around Steam client manifest **1778281814** (May 2026), which closed every previously documented HiDPI fix.
 
 ```bash
-git clone https://github.com/<you>/steam-hidpi-shim
+git clone https://github.com/katerinakosac51-creator/steam-hidpi-shim
 cd steam-hidpi-shim
 ./install.sh
 ~/.local/bin/steam-scaled   # launches Steam at scale 1.6
